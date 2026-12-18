@@ -1,0 +1,1002 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "RutaSur API - Evaluacion 4",
+    "collectionId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+    "dateExported": "2026-12-18T15:01:06.442Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "01 - Clientes",
+            "containerId": "",
+            "created": "2026-12-18T02:00:06.947Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "02 - vehiculos",
+            "containerId": "",
+            "created": "2026-12-18T02:00:22.961Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "03 - categorias",
+            "containerId": "",
+            "created": "2026-12-18T02:00:41.347Z",
+            "sortNum": 30000
+        },
+        {
+            "_id": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "04 - ordenes de trabajo ",
+            "containerId": "",
+            "created": "2026-12-18T02:01:00.731Z",
+            "sortNum": 40000
+        },
+        {
+            "_id": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "05 - validaciones",
+            "containerId": "",
+            "created": "2026-12-18T02:01:15.989Z",
+            "sortNum": 50000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "215a80ae-d5c5-4a96-a3fb-510591b874d0",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "01 - listar clientes",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-18T02:04:03.188Z",
+            "modified": "2026-12-18T02:04:03.188Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b4a24861-edfd-44b4-9a57-204e976dd1ee",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "02 - consultar cliente por ID",
+            "url": "http://127.0.0.1:8000/api/clientes/1/",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-18T02:11:45.205Z",
+            "modified": "2026-12-18T02:11:45.205Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "cda59a42-a962-4d27-b125-a1c4ee83c09a",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "03 - crear cliente",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-18T02:15:29.422Z",
+            "modified": "2026-12-18T02:15:29.422Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"rut\": \"33333333-3\",",
+                    "    \"nombre\": \"Carlos González\",",
+                    "    \"correo\": \"carlos@example.com\",",
+                    "    \"telefono\": \"+56955550104\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{cliente_id}}"
+                }
+            ]
+        },
+        {
+            "_id": "3ba3543e-d538-4c5c-8e71-b19b24ad3a97",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "04 - editar cliente",
+            "url": "http://127.0.0.1:8000/api/clientes/{{cliente_id}}/",
+            "method": "PUT",
+            "sortNum": 50000,
+            "created": "2026-12-18T02:26:13.449Z",
+            "modified": "2026-12-18T02:26:13.449Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"rut\": \"33333333-3\",",
+                    "    \"nombre\": \"Carlos González Muñoz\",",
+                    "    \"correo\": \"carlos@example.com\",",
+                    "    \"telefono\": \"+56987654322\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "296987b7-1fcf-4bb4-abf1-990299e84e8b",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "05 - actualizar parcialmente cliente",
+            "url": "http://127.0.0.1:8000/api/clientes/{{cliente_id}}/",
+            "method": "PATCH",
+            "sortNum": 60000,
+            "created": "2026-12-18T13:40:31.311Z",
+            "modified": "2026-12-18T13:40:31.311Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"telefono\": \"+56955550999\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "60f4096b-1cb2-4992-b03c-b9c29e9e9642",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "b76ca536-4c50-45af-aa24-285f59fdaa8a",
+            "name": "06 - eliminar cliente",
+            "url": "http://127.0.0.1:8000/api/clientes/{{cliente_id}}/",
+            "method": "DELETE",
+            "sortNum": 70000,
+            "created": "2026-12-18T13:42:08.165Z",
+            "modified": "2026-12-18T13:42:08.165Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "3318ff87-c1cb-4953-bfcc-4ed68b288ecd",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "01 - listar vehiculos ",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-18T13:44:18.323Z",
+            "modified": "2026-12-18T13:44:18.323Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "0599f8c8-19a7-49a5-8d5d-5d8fd972f43b",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "02 - consultar vehiculo por iD",
+            "url": "http://127.0.0.1:8000/api/vehiculos/1/",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-18T13:45:18.245Z",
+            "modified": "2026-12-18T13:45:18.245Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "11494e6a-9318-4d23-8e62-2b83791a651d",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "03 - crear vehiculo",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-18T13:46:07.964Z",
+            "modified": "2026-12-18T13:46:07.964Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"patente\": \"abcd45\",",
+                    "    \"marca\": \"Chevrolet\",",
+                    "    \"modelo\": \"Spark\",",
+                    "    \"anio\": 2023,",
+                    "    \"propietario\": 2",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{vehiculo_id}}"
+                }
+            ]
+        },
+        {
+            "_id": "6b39bea0-a9c1-46bf-94eb-9a0563360d5e",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "04 - editar vehiculo",
+            "url": "http://127.0.0.1:8000/api/vehiculos/{{vehiculo_id}}/",
+            "method": "PUT",
+            "sortNum": 110000,
+            "created": "2026-12-18T13:47:44.488Z",
+            "modified": "2026-12-18T13:47:44.488Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"patente\": \"ABCD45\",",
+                    "    \"marca\": \"Chevrolet\",",
+                    "    \"modelo\": \"Spark GT\",",
+                    "    \"anio\": 2024,",
+                    "    \"propietario\": 3",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b9926110-e3c4-42cd-a813-d53f7bbd1f5e",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "05 - actualizar parcialmente vehiculo",
+            "url": "http://127.0.0.1:8000/api/vehiculos/{{vehiculo_id}}/",
+            "method": "PATCH",
+            "sortNum": 120000,
+            "created": "2026-12-18T13:48:47.580Z",
+            "modified": "2026-12-18T13:48:47.580Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"anio\": 2025",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b38a53a6-22a9-4388-bb22-a980dee13bcd",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "f8dee531-8ef5-47e8-9753-afcfaff3af67",
+            "name": "06 - eliminar vehiculo",
+            "url": "http://127.0.0.1:8000/api/vehiculos/{{vehiculo_id}}/",
+            "method": "DELETE",
+            "sortNum": 130000,
+            "created": "2026-12-18T13:49:53.033Z",
+            "modified": "2026-12-18T13:49:53.033Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "7eb7ea66-d11d-427f-a308-d10599d77dcf",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "01 - listar categorias ",
+            "url": "http://127.0.0.1:8000/api/categorias/",
+            "method": "GET",
+            "sortNum": 140000,
+            "created": "2026-12-18T13:51:44.196Z",
+            "modified": "2026-12-18T13:51:44.196Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b5ae5a95-2e60-41b0-b0cb-2d78a63a6ec6",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "02 - consultar categoria por ID ",
+            "url": "http://127.0.0.1:8000/api/categorias/1/",
+            "method": "GET",
+            "sortNum": 150000,
+            "created": "2026-12-18T13:52:31.640Z",
+            "modified": "2026-12-18T13:52:31.640Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "1aa41c99-a0f4-4f42-8dbb-69bade8c6b72",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "03 - crear categoria ",
+            "url": "http://127.0.0.1:8000/api/categorias/",
+            "method": "POST",
+            "sortNum": 160000,
+            "created": "2026-12-18T13:53:20.603Z",
+            "modified": "2026-12-18T13:53:20.603Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"nombre\": \"Alineación y Balanceo\",",
+                    "    \"descripcion\": \"Servicio de alineación y balanceo de ruedas.\",",
+                    "    \"activa\": true",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{categoria_id}}"
+                }
+            ]
+        },
+        {
+            "_id": "8b0064e8-2244-4a8e-8e42-a82bdb06a684",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "04 - editar categoria",
+            "url": "http://127.0.0.1:8000/api/categorias/{{categoria_id}}/",
+            "method": "PUT",
+            "sortNum": 180000,
+            "created": "2026-12-18T14:00:39.295Z",
+            "modified": "2026-12-18T14:00:39.295Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"nombre\": \"Alineación y Balanceo Profesional\",",
+                    "    \"descripcion\": \"Servicio completo de alineación y balanceo de ruedas.\",",
+                    "    \"activa\": true",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "9eda282c-9f8d-421e-ba43-14b7ca7c929a",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "05 - actualizar parcialmente categoria ",
+            "url": "http://127.0.0.1:8000/api/categorias/{{categoria_id}}/",
+            "method": "PATCH",
+            "sortNum": 190000,
+            "created": "2026-12-18T14:01:35.788Z",
+            "modified": "2026-12-18T14:01:35.788Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"activa\": false",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "e0753c44-7ff4-4c82-b984-59edf38e69c3",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "06 - elimnar categoria ",
+            "url": "http://127.0.0.1:8000/api/categorias/{{categoria_id}}/",
+            "method": "DELETE",
+            "sortNum": 200000,
+            "created": "2026-12-18T14:02:34.497Z",
+            "modified": "2026-12-18T14:02:34.497Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b6071886-fc23-44a6-bc3a-96a62f9f6b22",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "07 - listar categorias activas",
+            "url": "http://127.0.0.1:8000/api/categorias/?activa=true",
+            "method": "GET",
+            "sortNum": 210000,
+            "created": "2026-12-18T14:03:22.052Z",
+            "modified": "2026-12-18T14:03:22.052Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "activa",
+                    "value": "true",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "cf2bf0a0-de02-4a33-a67c-fa3704957bc6",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "40f8b2df-1f8d-40b9-88cf-f049ea89072b",
+            "name": "08 - listar categorias inactivas",
+            "url": "http://127.0.0.1:8000/api/categorias/?activa=false",
+            "method": "GET",
+            "sortNum": 220000,
+            "created": "2026-12-18T14:04:14.848Z",
+            "modified": "2026-12-18T14:04:14.848Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "activa",
+                    "value": "false",
+                    "isPath": false
+                }
+            ],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "8f979f27-c931-4f6c-a25a-b2e6b6c12ddc",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "01 - listar ordenes",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "GET",
+            "sortNum": 230000,
+            "created": "2026-12-18T14:05:54.857Z",
+            "modified": "2026-12-18T14:05:54.857Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "1cdb2dc2-4574-4fd7-a30b-1aecbd4d5a91",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "02 - consultar orden por ID",
+            "url": "http://127.0.0.1:8000/api/ordenes/1/",
+            "method": "GET",
+            "sortNum": 240000,
+            "created": "2026-12-18T14:06:39.545Z",
+            "modified": "2026-12-18T14:06:39.545Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "e721317a-7fa4-468b-a7d0-699229960884",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "03 - crear orden ",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 250000,
+            "created": "2026-12-18T14:07:42.665Z",
+            "modified": "2026-12-18T14:07:42.665Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"folio\": \"OT-007\",",
+                    "    \"vehiculo\": 1,",
+                    "    \"categoria\": 1,",
+                    "    \"diagnostico\": \"Revisión general del motor y cambio de aceite.\",",
+                    "    \"costo_total\": 75000,",
+                    "    \"estado\": \"INGRESADA\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.id",
+                    "action": "setto",
+                    "value": "{{orden_id}}"
+                }
+            ]
+        },
+        {
+            "_id": "8ae8ebe1-0ba7-4b1f-92b3-ce11b67f8ef1",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "04 - editar orden ",
+            "url": "http://127.0.0.1:8000/api/ordenes/{{orden_id}}/",
+            "method": "PUT",
+            "sortNum": 260000,
+            "created": "2026-12-18T14:11:13.529Z",
+            "modified": "2026-12-18T14:11:13.529Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"folio\": \"OT-007\",",
+                    "    \"vehiculo\": 1,",
+                    "    \"categoria\": 1,",
+                    "    \"diagnostico\": \"Cambio de aceite y reemplazo de filtros en proceso.\",",
+                    "    \"costo_total\": 90000,",
+                    "    \"estado\": \"EN_REPARACION\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "515cc813-16d8-47ec-8933-8052b674fbf8",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "05 - actualizar parcialmente orden ",
+            "url": "http://127.0.0.1:8000/api/ordenes/{{orden_id}}/",
+            "method": "PATCH",
+            "sortNum": 270000,
+            "created": "2026-12-18T14:12:18.096Z",
+            "modified": "2026-12-18T14:12:18.096Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"estado\": \"FINALIZADA\",",
+                    "    \"diagnostico\": \"Cambio de aceite y filtros realizado correctamente.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "b8ae6f12-0928-4088-a393-5a0a08f9f145",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "73f3aa19-c6c6-43c1-81d9-deb3899f07dc",
+            "name": "06 - eliminar orden",
+            "url": "http://127.0.0.1:8000/api/ordenes/{{orden_id}}/",
+            "method": "DELETE",
+            "sortNum": 280000,
+            "created": "2026-12-18T14:13:22.652Z",
+            "modified": "2026-12-18T14:13:22.652Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "41f20341-38e0-415e-a72a-5a734ba161cc",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "01 - RUT invalido",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 290000,
+            "created": "2026-12-18T14:15:53.657Z",
+            "modified": "2026-12-18T14:15:53.657Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"rut\": \"123-ABC\",",
+                    "    \"nombre\": \"Carlos González\",",
+                    "    \"correo\": \"carlos@example.com\",",
+                    "    \"telefono\": \"+56955550104\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "6f9a61c5-e1ba-4331-a4f6-6d64cf44e249",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "02 - RUT y correo duplicados ",
+            "url": "http://127.0.0.1:8000/api/clientes/",
+            "method": "POST",
+            "sortNum": 300000,
+            "created": "2026-12-18T14:17:05.391Z",
+            "modified": "2026-12-18T14:17:05.391Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"rut\": \"12345678-5\",",
+                    "    \"nombre\": \"Carlos González\",",
+                    "    \"correo\": \"camila@example.com\",",
+                    "    \"telefono\": \"+56955550104\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "9e737aaa-9463-4a09-9567-9bb82f6de340",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "03 - año de vehiculo invalido",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 310000,
+            "created": "2026-12-18T14:18:59.845Z",
+            "modified": "2026-12-18T14:18:59.845Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"patente\": \"ABCD45\",",
+                    "    \"marca\": \"Chevrolet\",",
+                    "    \"modelo\": \"Spark\",",
+                    "    \"anio\": 2030,",
+                    "    \"propietario\": 1",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "c995083f-c70f-420c-a1ce-b2218e974c3c",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "04 - patente invalida",
+            "url": "http://127.0.0.1:8000/api/vehiculos/",
+            "method": "POST",
+            "sortNum": 320000,
+            "created": "2026-12-18T14:20:09.327Z",
+            "modified": "2026-12-18T14:20:09.327Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"patente\": \"AB12\",",
+                    "    \"marca\": \"Chevrolet\",",
+                    "    \"modelo\": \"Spark\",",
+                    "    \"anio\": 2023,",
+                    "    \"propietario\": 1",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "723f7c03-3e8e-4eab-b125-6d531ab03f17",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "05 - categoria inactiva",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 330000,
+            "created": "2026-12-18T14:23:10.341Z",
+            "modified": "2026-12-18T14:23:10.341Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"folio\": \"OT-008\",",
+                    "    \"vehiculo\": 1,",
+                    "    \"categoria\": 3,",
+                    "    \"diagnostico\": \"Revisión del sistema electrónico del vehículo.\",",
+                    "    \"costo_total\": 50000,",
+                    "    \"estado\": \"INGRESADA\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "e0791e8a-9369-4fc5-9b55-9e7e3a2cd691",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "06 - costo total invalido",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 340000,
+            "created": "2026-12-18T14:24:09.097Z",
+            "modified": "2026-12-18T14:24:09.097Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"folio\": \"OT-009\",",
+                    "    \"vehiculo\": 1,",
+                    "    \"categoria\": 1,",
+                    "    \"diagnostico\": \"Cambio de aceite y filtros del vehículo.\",",
+                    "    \"costo_total\": 0,",
+                    "    \"estado\": \"INGRESADA\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "a7bd3ec1-5162-47fd-885b-18a31abe8800",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "07 - diagnostico insuficiente",
+            "url": "http://127.0.0.1:8000/api/ordenes/",
+            "method": "POST",
+            "sortNum": 350000,
+            "created": "2026-12-18T14:29:39.711Z",
+            "modified": "2026-12-18T14:29:39.711Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"folio\": \"OT-010\",",
+                    "    \"vehiculo\": 1,",
+                    "    \"categoria\": 1,",
+                    "    \"diagnostico\": \"Reparado\",",
+                    "    \"costo_total\": 50000,",
+                    "    \"estado\": \"FINALIZADA\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "4368ffcb-4c1d-4e84-9155-80ca475d091f",
+            "colId": "19753ad0-c859-4d8a-a79f-a9e9d3db1239",
+            "containerId": "bd9a37b8-90ea-4bb6-bfbc-a72af69770f0",
+            "name": "08 - ID inexistente ",
+            "url": "http://127.0.0.1:8000/api/clientes/999/",
+            "method": "GET",
+            "sortNum": 360000,
+            "created": "2026-12-18T14:31:07.432Z",
+            "modified": "2026-12-18T14:31:07.432Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        }
+    ],
+    "settings": {
+        "runOptions": {
+            "delay": 0,
+            "iterations": 1,
+            "stopOnFail": true,
+            "dataFilePath": ""
+        }
+    },
+    "ref": "tHy51aQ-757c_CuuZZPpaBZGuC6cEMKXfv6scY6zhHJpkURBIG5zeM2BOfC_dqcNWZte_n9-q6fljjprzFg4Pw"
+}

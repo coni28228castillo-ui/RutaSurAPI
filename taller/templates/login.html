@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RutaSur | Iniciar sesión</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(10, 20, 35, 0.80),
+                    rgba(10, 20, 35, 0.90)
+                ),
+                url("{% static 'img/portada.png' %}");
+            background-color: #101d32;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .tarjeta-login {
+            width: 100%;
+            max-width: 420px;
+            border: none;
+            border-radius: 20px;
+            border-top: 5px solid #ff7a00;
+        }
+
+        .logo {
+            color: #142238;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .texto-naranja {
+            color: #ff7a00;
+        }
+
+        .icono-login {
+            font-size: 50px;
+            color: #ff7a00;
+        }
+
+        .form-control {
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            border-color: #ff7a00;
+            box-shadow: 0 0 0 0.2rem rgba(255, 122, 0, 0.18);
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            color: #142238;
+        }
+
+        .btn-ingresar {
+            background-color: #ff7a00;
+            color: #142238;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-ingresar:hover {
+            background-color: #ff9633;
+            color: #142238;
+        }
+
+        .titulo {
+            color: #142238;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="d-flex justify-content-center align-items-center p-3">
+
+    <div class="card tarjeta-login shadow-lg">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="text-center mb-4">
+
+                <i class="bi bi-car-front-fill icono-login"></i>
+
+                <div class="logo">
+                    Ruta<span class="texto-naranja">Sur</span>
+                </div>
+
+                <p class="text-secondary">
+                    Fleet & Service
+                </p>
+
+                <hr>
+
+                <h4 class="titulo">Iniciar sesión</h4>
+
+                <p class="text-muted small">
+                    Ingresa tus credenciales para acceder al sistema
+                </p>
+
+            </div>
+
+            {% if form.errors %}
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    Usuario o contraseña incorrectos.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="mb-3">
+
+                    <label for="username" class="form-label fw-semibold">
+                        Usuario
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-person-fill"></i>
+                        </span>
+
+                        <input type="text"
+                            class="form-control"
+                            id="username"
+                            name="username"
+                            value="{{ form.username.value|default_if_none:'' }}"
+                            placeholder="Ingrese su usuario"
+                            autocomplete="username"
+                            required
+                            autofocus>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label for="password" class="form-label fw-semibold">
+                        Contraseña
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-lock-fill"></i>
+                        </span>
+
+                        <input type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Ingrese su contraseña"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-ingresar w-100">
+
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Ingresar
+
+                </button>
+
+            </form>
+
+            <hr class="mt-4">
+
+            <div class="text-center text-muted small">
+                © 2026 RutaSur Fleet & Service
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

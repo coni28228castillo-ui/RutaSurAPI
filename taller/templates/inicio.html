@@ -1,0 +1,831 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RutaSur | Fleet & Service</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="barraNavegacion">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                <i class="bi bi-car-front-fill"></i>
+                Ruta<span class="texto-naranja">Sur</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio">
+                            <i class="bi bi-house-door-fill"></i>
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gestion" data-seccion="clientes">
+                            <i class="bi bi-people-fill"></i>
+                            Clientes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gestion" data-seccion="vehiculos">
+                            <i class="bi bi-car-front-fill"></i>
+                            Vehículos
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gestion" data-seccion="categorias">
+                            <i class="bi bi-tools"></i>
+                            Categorías
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gestion" data-seccion="ordenes">
+                            <i class="bi bi-clipboard-check-fill"></i>
+                            Órdenes
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-3 py-2 py-lg-0">
+
+                    <span class="d-flex align-items-center gap-1 text-white">
+
+                        <i class="bi bi-person-circle texto-naranja"
+                           aria-hidden="true"></i>
+
+                        <span class="text-truncate"
+                              style="max-width: 8rem;"
+                              title="{{ request.user.get_username }}">
+
+                            {{ request.user.get_username }}
+
+                        </span>
+
+                    </span>
+
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-light text-nowrap">
+
+                            <i class="bi bi-box-arrow-right me-1"
+                               aria-hidden="true"></i>
+
+                            Cerrar sesión
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="portada" id="inicio">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <div class="contenido-portada">
+
+                        <span class="etiqueta-portada">
+                            <i class="bi bi-gear-fill"></i>
+                            FLEET & SERVICE
+                        </span>
+
+                        <h1>
+                            Ruta<span class="texto-naranja">Sur</span>
+                        </h1>
+
+                        <h2>Gestión y servicio automotriz</h2>
+
+                        <p>
+                            Administra tus clientes, vehículos y órdenes
+                            de trabajo desde un solo lugar.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <a href="#gestion" class="btn boton-naranja"
+                               data-seccion="ordenes">
+
+                                <i class="bi bi-clipboard-check"></i>
+                                Gestionar órdenes
+
+                            </a>
+
+                            <a href="#gestion" class="btn btn-outline-light"
+                               data-seccion="vehiculos">
+
+                                <i class="bi bi-car-front"></i>
+                                Ver vehículos
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="estadisticas py-5" id="estadisticas">
+
+        <div class="container">
+
+            <div class="titulo-seccion mb-4">
+
+                <span class="subtitulo">PANEL DE CONTROL</span>
+
+                <h2>Resumen del taller</h2>
+
+                <p>Información general de los registros del sistema.</p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-xl-3 col-md-6">
+
+                    <a href="#gestion" class="tarjeta-enlace"
+                       data-seccion="clientes">
+
+                        <div class="card tarjeta-estadistica h-100">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+                                        <p>Clientes registrados</p>
+                                        <h3 id="totalClientes">{{ total_clientes }}</h3>
+                                    </div>
+
+                                    <div class="icono-tarjeta icono-azul">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+
+                                </div>
+
+                                <div class="enlace-tarjeta">
+                                    Ver clientes
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <a href="#gestion" class="tarjeta-enlace"
+                       data-seccion="vehiculos">
+
+                        <div class="card tarjeta-estadistica h-100">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+                                        <p>Vehículos registrados</p>
+                                        <h3 id="totalVehiculos">{{ total_vehiculos }}</h3>
+                                    </div>
+
+                                    <div class="icono-tarjeta icono-naranja">
+                                        <i class="bi bi-car-front-fill"></i>
+                                    </div>
+
+                                </div>
+
+                                <div class="enlace-tarjeta">
+                                    Ver vehículos
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <a href="#gestion" class="tarjeta-enlace"
+                       data-seccion="categorias">
+
+                        <div class="card tarjeta-estadistica h-100">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+                                        <p>Categorías de servicio</p>
+                                        <h3 id="totalCategorias">{{ total_categorias }}</h3>
+                                    </div>
+
+                                    <div class="icono-tarjeta icono-verde">
+                                        <i class="bi bi-tools"></i>
+                                    </div>
+
+                                </div>
+
+                                <div class="enlace-tarjeta">
+                                    Ver categorías
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+
+                    <a href="#gestion" class="tarjeta-enlace"
+                       data-seccion="ordenes">
+
+                        <div class="card tarjeta-estadistica h-100">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+                                        <p>Órdenes de trabajo</p>
+                                        <h3 id="totalOrdenes">{{ total_ordenes }}</h3>
+                                    </div>
+
+                                    <div class="icono-tarjeta icono-morado">
+                                        <i class="bi bi-clipboard-check-fill"></i>
+                                    </div>
+
+                                </div>
+
+                                <div class="enlace-tarjeta">
+                                    Ver órdenes
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="gestion pb-5" id="gestion">
+
+        <div class="container">
+
+            <div class="titulo-seccion mb-4">
+
+                <span class="subtitulo">ADMINISTRACIÓN</span>
+
+                <h2>Gestión del taller</h2>
+
+                <p>
+                    Consulta, registra y actualiza la información
+                    de cada sección.
+                </p>
+
+            </div>
+
+            <ul class="nav nav-pills menu-tablas mb-4"
+                id="menuTablas" role="tablist">
+
+                <li class="nav-item" role="presentation">
+
+                    <button class="nav-link active"
+                            id="tab-clientes"
+                            data-bs-toggle="pill"
+                            data-bs-target="#panel-clientes"
+                            type="button" role="tab">
+
+                        <i class="bi bi-people-fill"></i>
+                        Clientes
+
+                    </button>
+
+                </li>
+
+                <li class="nav-item" role="presentation">
+
+                    <button class="nav-link"
+                            id="tab-vehiculos"
+                            data-bs-toggle="pill"
+                            data-bs-target="#panel-vehiculos"
+                            type="button" role="tab">
+
+                        <i class="bi bi-car-front-fill"></i>
+                        Vehículos
+
+                    </button>
+
+                </li>
+
+                <li class="nav-item" role="presentation">
+
+                    <button class="nav-link"
+                            id="tab-categorias"
+                            data-bs-toggle="pill"
+                            data-bs-target="#panel-categorias"
+                            type="button" role="tab">
+
+                        <i class="bi bi-tools"></i>
+                        Categorías
+
+                    </button>
+
+                </li>
+
+                <li class="nav-item" role="presentation">
+
+                    <button class="nav-link"
+                            id="tab-ordenes"
+                            data-bs-toggle="pill"
+                            data-bs-target="#panel-ordenes"
+                            type="button" role="tab">
+
+                        <i class="bi bi-clipboard-check-fill"></i>
+                        Órdenes de trabajo
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+            <div id="mensajeSistema" role="status" aria-live="polite"></div>
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active"
+                     id="panel-clientes" role="tabpanel">
+
+                    <div class="card tarjeta-tabla">
+
+                        <div class="card-body">
+
+                            <div class="encabezado-tabla d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                                <h4>
+                                    <i class="bi bi-people-fill"></i>
+                                    Clientes registrados
+                                </h4>
+
+                                <button class="btn boton-naranja"
+                                        type="button"
+                                        onclick="nuevoRegistro('clientes')">
+
+                                    <i class="bi bi-plus-circle"></i>
+                                    Nuevo cliente
+
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table id="tablaClientes"
+                                       class="table table-hover align-middle w-100">
+
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>RUT</th>
+                                            <th>Nombre</th>
+                                            <th>Correo</th>
+                                            <th>Teléfono</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade"
+                     id="panel-vehiculos" role="tabpanel">
+
+                    <div class="card tarjeta-tabla">
+
+                        <div class="card-body">
+
+                            <div class="encabezado-tabla d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                                <h4>
+                                    <i class="bi bi-car-front-fill"></i>
+                                    Vehículos registrados
+                                </h4>
+
+                                <button class="btn boton-naranja"
+                                        type="button"
+                                        onclick="nuevoRegistro('vehiculos')">
+
+                                    <i class="bi bi-plus-circle"></i>
+                                    Nuevo vehículo
+
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table id="tablaVehiculos"
+                                       class="table table-hover align-middle w-100">
+
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Patente</th>
+                                            <th>Marca</th>
+                                            <th>Modelo</th>
+                                            <th>Año</th>
+                                            <th>Propietario</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade"
+                     id="panel-categorias" role="tabpanel">
+
+                    <div class="card tarjeta-tabla">
+
+                        <div class="card-body">
+
+                            <div class="encabezado-tabla d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                                <h4>
+                                    <i class="bi bi-tools"></i>
+                                    Categorías de servicio
+                                </h4>
+
+                                <button class="btn boton-naranja"
+                                        type="button"
+                                        onclick="nuevoRegistro('categorias')">
+
+                                    <i class="bi bi-plus-circle"></i>
+                                    Nueva categoría
+
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table id="tablaCategorias"
+                                       class="table table-hover align-middle w-100">
+
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Descripción</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade"
+                     id="panel-ordenes" role="tabpanel">
+
+                    <div class="card tarjeta-tabla">
+
+                        <div class="card-body">
+
+                            <div class="encabezado-tabla d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                                <h4>
+                                    <i class="bi bi-clipboard-check-fill"></i>
+                                    Órdenes de trabajo
+                                </h4>
+
+                                <button class="btn boton-naranja"
+                                        type="button"
+                                        onclick="nuevoRegistro('ordenes')">
+
+                                    <i class="bi bi-plus-circle"></i>
+                                    Nueva orden
+
+                                </button>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table id="tablaOrdenes"
+                                       class="table table-hover align-middle w-100">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Folio</th>
+                                            <th>Patente</th>
+                                            <th>Categoría</th>
+                                            <th>Diagnóstico</th>
+                                            <th>Costo total</th>
+                                            <th>Estado</th>
+                                            <th>Fecha</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="modal fade" id="modalRegistro"
+         tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="tituloModal">
+                        Nuevo registro
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <form id="formularioRegistro">
+
+                    {% csrf_token %}
+
+                    <div class="modal-body">
+
+                        <div id="erroresFormulario" role="alert"></div>
+
+                        <div class="row g-3" id="camposFormulario"></div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+
+                            Cancelar
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn boton-naranja"
+                                id="btnGuardar">
+
+                            <i class="bi bi-floppy-fill"></i>
+                            Guardar
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalEliminar"
+         tabindex="-1" aria-labelledby="tituloEliminar" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-danger text-white">
+
+                    <h5 class="modal-title" id="tituloEliminar">
+
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        Confirmar eliminación
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body text-center py-4">
+
+                    <i class="bi bi-trash3-fill text-danger fs-1"></i>
+
+                    <h5 class="mt-3">
+                        ¿Desea eliminar este registro?
+                    </h5>
+
+                    <p id="detalleEliminar"></p>
+
+                    <p class="text-muted">
+                        Esta acción no se puede deshacer.
+                    </p>
+
+                    <div id="errorEliminar" role="alert"></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-danger"
+                            id="btnConfirmarEliminar">
+
+                        <i class="bi bi-trash-fill"></i>
+                        Eliminar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="pie-pagina">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6">
+
+                    <h4>
+                        <i class="bi bi-car-front-fill"></i>
+                        Ruta<span class="texto-naranja">Sur</span>
+                    </h4>
+
+                    <p>Fleet & Service | Gestión automotriz</p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p>
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Talca, Chile
+                    </p>
+
+                    <p>&copy; 2026 RutaSur Fleet & Service.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="{% static 'js/funciones.js' %}"></script>
+
+</body>
+
+</html>
